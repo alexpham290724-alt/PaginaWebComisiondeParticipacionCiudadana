@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comisión de Participación Ciudadana - Concejo Municipal de Chacao</title>
+    <style>
+        /* Colores principales: Fuchsia (#C71585), Morado (#6A0DAD), Blanco (#FFFFFF). Contrastes con grises suaves. */
+        :root {
+            --fucsia: #C71585;
+            --morado: #6A0DAD;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F8F8;
+            --gris-oscuro: #333333;
+            --sombra: 0 4px 8px rgba(107, 13, 173, 0.2);
+        }
+        * {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, var(--morado), var(--fucsia));
+            color: var(--gris-oscuro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(to right, var(--fucsia), var(--morado));
+            color: var(--blanco);
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--sombra);
+            position: relative;
+        }
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+            opacity: 0.5;
+            animation: parallax 20s linear infinite;
+        }
+        @keyframes parallax {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-20px); }
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        nav {
+            background: var(--blanco);
+            padding: 1rem;
+            box-shadow: var(--sombra);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav li {
+            margin: 0 1rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: var(--morado);
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        nav a:hover::before {
+            left: 100%;
+        }
+        nav a:hover {
+            background: var(--fucsia);
+            color: var(--blanco);
+            transform: scale(1.05);
+        }
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        section {
+            background: var(--blanco);
+            margin-bottom: 2rem;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--sombra);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        h2 {
+            color: var(--morado);
+            border-bottom: 3px solid var(--fucsia);
+            padding-bottom: 0.5rem;
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--fucsia);
+            transition: width 0.3s ease;
+        }
+        section:hover h2::after {
+            width: 100%;
+        }
+        .accordion {
+            background: var(--gris-claro);
+            cursor: pointer;
+            padding: 1rem;
+            width: 100%;
+            text-align: left;
+            border: none;
+            outline: none;
+            transition: all 0.4s ease;
+            font-size: 1.2rem;
+            color: var(--morado);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .accordion::after {
+            content: '+';
+            font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .accordion.active::after {
+            transform: rotate(45deg);
+        }
+        .accordion:hover {
+            background: var(--fucsia);
+            color: var(--blanco);
+            transform: translateX(10px);
+        }
+        .panel {
+            padding: 0 18px;
+            background: var(--blanco);
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.3s ease;
+            border-radius: 0 0 10px 10px;
+        }
+        .beneficios-list, .requisitos-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .beneficios-list li, .requisitos-list li {
+            background: var(--gris-claro);
+            margin: 0.5rem 0;
+            padding: 1rem;
+            border-left: 5px solid var(--fucsia);
+            border-radius: 5px;
+            transition: transform 0.2s ease;
+        }
+        .beneficios-list li:hover, .requisitos-list li:hover {
+            transform: translateX(5px);
+            box-shadow: var(--sombra);
+        }
+        .carousel {
+            position: relative;
+            max-width: 100%;
+            margin: 2rem 0;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .carousel-item {
+            min-width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, var(--morado), var(--fucsia));
+            color: var(--blanco);
+            text-align: center;
+            box-sizing: border-box;
+        }
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: var(--blanco);
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        .carousel-btn:hover {
+            background: var(--fucsia);
+        }
+        .carousel-btn.prev { left: 10px; }
+        .carousel-btn.next { right: 10px; }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 20;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content {
+            background-color: var(--blanco);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .close {
+            color: var(--morado);
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: var(--fucsia);
+        }
+        .floating-btn {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background: var(--fucsia);
+            color: var(--blanco);
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 15;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+        .floating-btn:hover {
+            background: var(--morado);
+            transform: scale(1.1);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(199, 21, 133, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(199, 21, 133, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(199, 21, 133, 0); }
+        }
+        footer {
+            background: var(--morado);
+            color: var(--blanco);
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2rem; }
+            nav ul { flex-direction: column; }
+            main { padding: 0 1rem; }
+            .carousel-item { font-size: 0.9rem; }
+            .floating-btn { width: 50px; height: 50px; font-size: 24px; }
+        }
+        .form-success {
+            display: none;
+            background: var(--gris-claro);
+            border: 2px solid var(--fucsia);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--morado);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Comisión de Participación Ciudadana</h1>
+        <p>Concejo Municipal de Chacao - ¡Tu voz, nuestra acción!</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#funciones">Funciones</a></li>
+            <li><a href="#actividades">Actividades</a></li>
+            <li><a href="#concejal">Concejal a Cargo</a></li>
+            <li><a href="#carnet">Carnet Soy Chacao</a></li>
+            <li><a href="#participa">Participa</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="inicio">
+            <h2>Bienvenidos a la CPC de Chacao</h2>
+            <p>La Comisión de Participación Ciudadana (CPC) del Concejo Municipal de Chacao es el puente entre los vecinos y las decisiones municipales. Promovemos una gestión abierta, participativa y cercana, fomentando espacios para que tu voz sea escuchada. Con colores vibrantes como el fucsia y morado, representamos energía, inclusión y compromiso comunitario.</p>
+        </section>
+
+        <section id="funciones">
+            <h2>Funciones Principales</h2>
+            <p>La CPC se encarga de:</p>
+            <ul>
+                <li>Fomentar la participación activa de los ciudadanos en la toma de decisiones municipales.</li>
+                <li>Organizar puntos de atención vecinal para recopilar acotaciones y recomendaciones.</li>
+                <li>Coordinar eventos culturales y religiosos que fortalezcan el tejido social.</li>
+                <li>Realizar sesiones especiales en conmemoración de fechas importantes.</li>
+                <li>Promover talleres y capacitaciones para empoderar a la comunidad.</li>
+            </ul>
+        </section>
+
+        <section id="actividades">
+            <h2>Principales Actividades</h2>
+            <div class="carousel">
+                <div class="carousel-inner" id="carouselInner">
+                    <div class="carousel-item">
+                        <h3>Puntos de Atención Vecinal</h3>
+                        <p>En estos espacios, hablamos directamente con los vecinos del municipio. Ellos nos comparten sus acotaciones, recomendaciones y preocupaciones, permitiendo una retroalimentación directa para mejorar nuestra gestión.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h3>Eventos Religiosos - Virgen de Coromoto</h3>
+                        <p>Realizamos encuentros devocionales y celebraciones en honor a la Virgen de Coromoto, como los "Coromotanas de Chacao", que se llevan a cabo el día 11 de cada mes. Estos eventos fortalecen la fe y la unión comunitaria.</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h3>Sesiones Especiales</h3>
+                        <p>Organizamos sesiones dependientes de fechas conmemorativas, como el Día Nacional del Economista o talleres educativos, para celebrar y educar a la comunidad en temas relevantes.</p>
+                    </div>
+                </div>
+                <button class="carousel-btn prev" onclick="changeSlide(-1)">&#10094;</button>
+                <button class="carousel-btn next" onclick="changeSlide(1)">&#10095;</button>
+            </div>
+        </section>
+
+        <section id="concejal">
+            <h2>Concejal a Cargo: Yolanda Rivas</h2>
+            <p>La actual presidenta de la CPC es la concejal Yolanda Rivas (@yolandarivas.cpc). Bajo su liderazgo, la comisión promueve iniciativas como talleres básicos de Canva para capacitar a los vecinos en herramientas digitales, fomentando la creatividad y la participación digital. Su enfoque está en la cercanía con la comunidad, organizando eventos mensuales y espacios de diálogo. El perfil de Instagram @chacao.cpc destaca elementos visuales con fondos en tonos fucsia y morado, imágenes de reuniones comunitarias, gráficos interactivos con iconos blancos para actividades, y carruseles de posts que detallan invitaciones a talleres y encuentros religiosos, transmitiendo un aesthetic profesional, inclusivo y vibrante.</p>
+        </section>
+
+        <section id="carnet">
+            <h2>Cómo Obtener tu Carnet Soy Chacao</h2>
+            <p>El Carnet Soy Chacao (Tarjeta Vecinal) te brinda beneficios exclusivos como descuentos en servicios municipales, eventos culturales y más. ¡Solicítalo en línea de forma fácil!</p>
+            <button class="accordion">Requisitos</button>
+            <div class="panel">
+                <ul class="requisitos-list">
+                    <li>Copia de la cédula de identidad de la persona solicitante y de las personas que vayan a ser incluidas en la tarjeta.</li>
+                    <li>Copia de comprobante de domicilio (no mayor a 3 meses).</li>
+                    <li>Foto tipo carnet en formato digital (opcional para el proceso inicial).</li>
+                </ul>
+            </div>
+            <button class="accordion">Proceso de Solicitud</button>
+            <div class="panel">
+                <ol>
+                    <li>Ingresa a <a href="https://www.chacao.net/tarjetavecinal" target="_blank">https://www.chacao.net/tarjetavecinal</a>.</li>
+                    <li>Completa el formulario con tu número de cédula y selecciona "Siguiente".</li>
+                    <li>Carga los recaudos requeridos.</li>
+                    <li>Envía la solicitud y espera la confirmación por email.</li>
+                    <li>Recoge tu tarjeta en la sede designada o recíbela por correo.</li>
+                </ol>
+                <p>¡Es gratuito y rápido! Para más detalles, visita <a href="https://chacao.gob.ve/soy-chacao" target="_blank">chacao.gob.ve/soy-chacao</a>.</p>
+            </div>
+            <button class="accordion">Beneficios</button>
+            <div class="panel">
+                <ul class="beneficios-list">
+                    <li>Descuentos del 10% en taquilla del Centro Cultural Chacao para obras de teatro.</li>
+                    <li>Acceso prioritario a eventos municipales y talleres.</li>
+                    <li>Beneficios en servicios veterinarios y toma de muestras para mascotas.</li>
+                    <li>Participación exclusiva en programas de convivencia ciudadana.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="participa">
+            <h2>¡Participa con Nosotros!</h2>
+            <p>Únete a nuestras actividades. Síguenos en Instagram @chacao.cpc para actualizaciones. Envía tus sugerencias a través de nuestros puntos de atención o el formulario en línea.</p>
+            <p><strong>Contacto:</strong> Email: cpc@concejochacao.gob.ve | Tel: +58 212-1234567</p>
+            <button onclick="openModal()" style="background: var(--fucsia); color: var(--blanco); border: none; padding: 1rem 2rem; border-radius: 25px; cursor: pointer; font-size: 1.1rem; transition: transform 0.3s;">Envía un Mensaje</button>
+        </section>
+    </main>
+
+    <div id="contactModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3>Envía tu Mensaje</h3>
+            <form id="contactForm" action="https://formspree.io/f/xdklqkyk" method="POST">
+                <input type="text" name="name" placeholder="Tu Nombre" required style="width: 100%; padding: 0.5rem; margin: 0.5rem 0; border: 1px solid var(--morado); border-radius: 5px;">
+                <input type="email" name="email" placeholder="Tu Email" required style="width: 100%; padding: 0.5rem; margin: 0.5rem 0; border: 1px solid var(--morado); border-radius: 5px;">
+                <textarea name="message" placeholder="Tu Mensaje" required style="width: 100%; padding: 0.5rem; margin: 0.5rem 0; border: 1px solid var(--morado); border-radius: 5px; height: 100px;"></textarea>
+                <button type="submit" style="background: var(--fucsia); color: var(--blanco); border: none; padding: 0.5rem 1rem; border-radius: 5px; cursor: pointer;">Enviar</button>
+            </form>
+            <div id="formSuccess" class="form-success">
+                <p>¡Mensaje enviado exitosamente! Te contactaremos pronto.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="floating-btn" onclick="openModal()" title="Contacto">💬</div>
+
+    <footer>
+        <p>&copy; 2025 Comisión de Participación Ciudadana - Concejo Municipal de Chacao. Todos los derechos reservados.</p>
+        <p><a href="https://github.com/tu-usuario/cpc-chacao-website" target="_blank" style="color: var(--blanco); text-decoration: none;">Ver en GitHub</a></p>
+    </footer>
+
+    <script>
+        // Smooth scrolling already handled by CSS
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Accordion
+        var acc = document.getElementsByClassName("accordion");
+        for (var i = 0; i < acc.length; i++) {
+            acc[i].addEventListener("click", function() {
+                this.classList.toggle("active");
+                var panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+            });
+        }
+
+        // Carousel
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-item');
+        const totalSlides = slides.length;
+
+        function changeSlide(direction) {
+            currentSlide = (currentSlide + direction + totalSlides) % totalSlides;
+            document.getElementById('carouselInner').style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // Auto-slide
+        setInterval(() => changeSlide(1), 5000);
+
+        // Modal
+        function openModal() {
+            document.getElementById('contactModal').style.display = 'block';
+        }
+        function closeModal() {
+            document.getElementById('contactModal').style.display = 'none';
+            document.getElementById('formSuccess').style.display = 'none';
+        }
+        window.onclick = function(event) {
+            const modal = document.getElementById('contactModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+
+        // Formspree integration
+        document.getElementById('contactForm').addEventListener('submit', function() {
+            // Hide success message on new submit
+            document.getElementById('formSuccess').style.display = 'none';
+        });
+
+        // Listen for Formspree success
+        if (window.location.search.includes('success')) {
+            document.getElementById('formSuccess').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
